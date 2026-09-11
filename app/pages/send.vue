@@ -1,7 +1,31 @@
 <script setup lang="ts">
-import { badge } from '#build/ui';
+import axios from 'axios';
+import { baseAPI } from '../config.json';
 
+const loading = ref(false)
+const message = ref('')
+const success = ref(false)
 
+const resetState = () => {
+    success.value = false
+    message.value = ''
+}
+
+const sendNewMessage = async () => {
+    if (message.value.length < 1) return
+
+    loading.value = true
+    try {
+        const res = await axios.post(`${baseAPI}/question`, {
+            "message": message.value
+        })
+        if (res.data.success) { success.value = true; loading.value = false }
+    } catch (e) {
+        loading.value = false
+        success.value = false
+        console.log(e)
+    }
+}
 </script>
 
 <template>
@@ -12,10 +36,22 @@ import { badge } from '#build/ui';
                 width="165" height="165">
         </div>
         <div class="absolute z-0 bottom-0 right-0">
-            <img src="~/assets/media/p5r/onphone.webp" alt="onphone"
-                width="256" height="256">
+            <img src="~/assets/media/p5r/onphone.webp" alt="onphone" width="256" height="256">
         </div>
-        <div v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
+        <div v-if="success" v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
+            class="absolute top-0 left-0 w-full z-1 mt-24 flex items-center justify-center flex-col px-4">
+            <div class="bg-white p-2 relative rounded-md">
+                <div class="bg-[#b92127] p-6 px-8 flex flex-col gap-4 rounded-md items-center">
+                    <UIcon name="i-lucide-mail-check" class="size-16 text-white" />
+                    <div class="text-center text-white">
+                        <h2 class="font-bold text-xl">Message send!</h2>
+                        <p>The message send anonymously</p>
+                    </div>
+                    <button @click="resetState" class="button-white">Send another message!</button>
+                </div>
+            </div>
+        </div>
+        <div v-else v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
             class="absolute top-0 left-0 w-full z-1 mt-24 flex items-center justify-center flex-col px-4">
             <div class="bg-white p-2 relative rounded-md">
                 <div class="bg-[#b92127] p-6 px-8 flex flex-col gap-6 rounded-md">
@@ -27,8 +63,11 @@ import { badge } from '#build/ui';
                             <p class="text-sm md:text-base">Send me anonymous messages!</p>
                         </div>
                     </div>
-                    <UTextarea placeholder="Type something..." :rows="12" />
-                    <button class="button-white-disable" disabled>Send!</button>
+                    <UTextarea placeholder="Type something..." :rows="12" v-model="message" />
+                    <button @click="sendNewMessage" class="button-white flex items-center gap-2 justify-center">
+                        <UIcon v-if="loading" name="i-lucide-loader-circle" class="size-5 animate-spin" />
+                        <span v-else>Send!</span>
+                    </button>
                     <center class="text-sm -mt-3">* Anonymous message</center>
                 </div>
             </div>

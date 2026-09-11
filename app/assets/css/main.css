@@ -16,7 +16,7 @@ body {
 }
 
 .button-white {
-    @apply bg-white text-red-900 font-bold p-2 px-4 rounded-md cursor-pointer
+    @apply bg-white text-red-900 font-bold p-2 px-4 rounded-md cursor-pointer hover:-rotate-3 hover:scale-105 transition-all duration-200
 }
 
 .button-white-disable {
