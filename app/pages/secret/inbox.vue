@@ -15,6 +15,8 @@ const password = ref('')
 const loading = ref(false)
 const havePerms = ref(false)
 const listOfQuestion = ref([])
+const open = ref(false)
+const linkImage = ref('')
 
 const tryUnlockMe = async () => {
     if (!username.value || !password.value) return
@@ -37,44 +39,55 @@ const tryUnlockMe = async () => {
         loading.value = false
     }
 }
+
+const shareStory = (message: string) => {
+    linkImage.value = `${baseAPI}/question/shareStory?message=${message}`
+    open.value = true
+}
 </script>
 
 <template>
-    <div>
-        <div class="h-screen">
-            <div v-if="havePerms" v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
-                class="mt-24 flex flex-col gap-6 px-4">
-                <center>
-                    <h1 class="font-bold text-5xl md:text-6xl">Inbox</h1>
-                </center>
-                <div class="max-w-5xl mx-auto">
-                    <div v-if="listOfQuestion.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-white p-4 px-6 rounded-md flex flex-col gap-2 h-fit"
-                            v-for="item in listOfQuestion as listofQNA[]">
-                            <h2 class="font-semibold">{{ item.message }}</h2>
-                            <p>{{ dayjs().to(item.created_date) }}</p>
-                        </div>
+    <div class="mb-8">
+        <div v-if="havePerms" v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
+            class="mt-24 flex flex-col gap-6 px-4">
+            <center>
+                <h1 class="font-bold text-5xl md:text-6xl">Inbox</h1>
+                <p class="mt-2 text-sm md:text-base">Click to view template image for sharing</p>
+            </center>
+            <div class="max-w-5xl mx-auto w-full">
+                <div v-if="listOfQuestion.length > 0" class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 px-6 rounded-md flex flex-col gap-2 h-fit w-full cursor-pointer"
+                        v-for="item in listOfQuestion as listofQNA[]" @click="shareStory(item.message)">
+                        <h2 class="font-semibold">{{ item.message }}</h2>
+                        <p>{{ dayjs().to(item.created_date) }}</p>
                     </div>
-                    <p v-else class="text-center text-white">No message to display!</p>
                 </div>
+                <p v-else class="text-center text-white">No message to display!</p>
             </div>
-            <div v-else v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
-                class="absolute top-0 left-0 w-full z-1 mt-24 flex items-center justify-center flex-col px-4">
-                <div class="bg-white p-2 relative rounded-md">
-                    <div class="bg-[#b92127] p-6 px-8 flex flex-col gap-6 rounded-md text-white">
-                        <h1 class="font-bold text-4xl text-center">Shhhh!</h1>
-                        <p class="-mt-4">This page is password protected!</p>
-                        <div class="flex flex-col gap-3">
-                            <input v-model="username" class="input-white" type="text" placeholder="username">
-                            <input v-model="password" class="input-white" type="password" placeholder="password">
-                        </div>
-                        <button @click="tryUnlockMe" class="button-white flex items-center justify-center">
-                            <UIcon v-if="loading" name="i-lucide-loader-circle" class="size-5 animate-spin" />
-                            <span v-else>Try to unlock</span>
-                        </button>
+        </div>
+        <div v-else v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
+            class="top-0 left-0 w-full z-1 mt-24 flex items-center justify-center flex-col px-4">
+            <div class="bg-white p-2 relative rounded-md">
+                <div class="bg-[#b92127] p-6 px-8 flex flex-col gap-6 rounded-md text-white">
+                    <h1 class="font-bold text-4xl text-center">Shhhh!</h1>
+                    <p class="-mt-4">This page is password protected!</p>
+                    <div class="flex flex-col gap-3">
+                        <input v-model="username" class="input-white" type="text" placeholder="username">
+                        <input v-model="password" class="input-white" type="password" placeholder="password">
                     </div>
+                    <button @click="tryUnlockMe" class="button-white flex items-center justify-center">
+                        <UIcon v-if="loading" name="i-lucide-loader-circle" class="size-5 animate-spin" />
+                        <span v-else>Try to unlock</span>
+                    </button>
                 </div>
             </div>
         </div>
+        <UModal scrollable v-model:open="open">
+            <template #content>
+                <ULink href="https://www.instagram.com" target="_blank">
+                    <img :src="linkImage" alt="shareTemplate" class="rounded-md" />
+                </ULink>
+            </template>
+        </UModal>
     </div>
 </template>

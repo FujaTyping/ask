@@ -13,7 +13,7 @@ h1,center,a {
 
 body {
     overflow-x: hidden;
-    @apply bg-linear-to-b from-red-500 to-red-900 bg-no-repeat
+    @apply bg-linear-to-b from-red-500 to-red-900 bg-no-repeat bg-cover bg-red-900
 }
 
 .button-white {
