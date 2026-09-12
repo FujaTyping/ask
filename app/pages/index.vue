@@ -17,5 +17,6 @@
                 <p class="text-white">* As anonymous</p>
             </div>
         </div>
+        <img loading="eager" src="~/assets/media/p5r/siting.webp" alt="siting" class="absolute bottom-0 right-0 w-[250px] md:w-[450px]" width="512" height="512">
     </div>
 </template>

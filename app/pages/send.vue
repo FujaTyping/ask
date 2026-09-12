@@ -23,7 +23,7 @@ const sendNewMessage = async () => {
     } catch (e) {
         loading.value = false
         success.value = false
-        console.log(e)
+        console.error(e)
     }
 }
 </script>
@@ -32,11 +32,11 @@ const sendNewMessage = async () => {
     <div class="relative h-screen w-full">
         <PixelBlast color="white" />
         <div v-gsap.draggable class="absolute z-2 bottom-52 -left-16 md:left-24">
-            <img v-gsap.whileHover.to='{ rotate: 10, y: -12 }' src="~/assets/media/p5r/sling.webp" alt="sling"
+            <img loading="eager" v-gsap.whileHover.to='{ rotate: 10, y: -12 }' src="~/assets/media/p5r/sling.webp" alt="sling"
                 width="165" height="165">
         </div>
         <div class="absolute z-0 bottom-0 right-0">
-            <img src="~/assets/media/p5r/onphone.webp" alt="onphone" width="256" height="256">
+            <img loading="eager" src="~/assets/media/p5r/onphone.webp" class="w-62 md:w-92" alt="onphone" width="256" height="256">
         </div>
         <div v-if="success" v-gsap.whenVisible.once.from='{ autoAlpha: 0, y: 45, duration: 1 }'
             class="absolute top-0 left-0 w-full z-1 mt-24 flex items-center justify-center flex-col px-4">

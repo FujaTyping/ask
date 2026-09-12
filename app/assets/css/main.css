@@ -12,6 +12,7 @@ h1,center,a {
 }
 
 body {
+    overflow-x: hidden;
     @apply bg-linear-to-b from-red-500 to-red-900 bg-no-repeat
 }
 
@@ -25,6 +26,10 @@ body {
 
 .badge {
     @apply bg-white p-2 px-3 rounded-md text-sm
+}
+
+.input-white {
+    @apply bg-white text-black p-1 rounded-md px-3
 }
 
 @theme inline {
