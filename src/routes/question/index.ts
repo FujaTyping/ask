@@ -3,6 +3,10 @@ import d1_request_header from "../../lib/cloudflare";
 import axios from "axios";
 import { baseAPI } from "../../config.json"
 import { t } from 'elysia';
+import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
+import { minLength } from "zod";
+
+GlobalFonts.registerFromPath('./src/assets/GoogleSans.ttf', 'GoogleSans');
 
 export default (app: ElysiaApp) => app
     .post("", async ({ body, set }: { body: any, set: any }) => {
@@ -48,4 +52,28 @@ export default (app: ElysiaApp) => app
             set.status = 500
             return e
         }
+    })
+    .get("shareStory", async ({ query, set }) => {
+        const { message } = query
+
+        const canvas = createCanvas(1080, 1920)
+        const ctx = canvas.getContext('2d')
+        const template = await loadImage('./src/assets/StoryTemplate.png')
+
+        ctx.drawImage(template, 0, 0, template.width, template.height);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000'
+        let fontSize = 72;
+        do {
+            ctx.font = `${(fontSize -= 10)}px GoogleSans`;
+        } while (ctx.measureText(message).width > canvas.width - 300);
+        ctx.fillText(message, canvas.width / 2, canvas.height / 3.15);
+
+        set.headers['Content-Type'] = 'image/png'
+        const story = await canvas.encode('png')
+        return story
+    }, {
+        query: t.Object({
+            message: t.String()
+        })
     })
