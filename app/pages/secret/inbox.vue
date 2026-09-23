@@ -56,7 +56,7 @@ const shareStory = (message: string) => {
             </center>
             <div class="max-w-5xl mx-auto w-full">
                 <div v-if="listOfQuestion.length > 0" class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-white p-4 px-6 rounded-md flex flex-col gap-2 h-fit w-full cursor-pointer"
+                    <div class="bg-white p-4 px-6 rounded-md flex flex-col place-content-between gap-2 w-full h-full cursor-pointer"
                         v-for="item in listOfQuestion as listofQNA[]" @click="shareStory(item.message)">
                         <h2 class="font-semibold">{{ item.message }}</h2>
                         <p>{{ dayjs().to(item.created_date) }}</p>
