@@ -15,7 +15,9 @@ a {
 a,
 button,
 textarea,
-img {
+img,
+input,
+div {
     cursor: url('/cursor.webp'), pointer !important;
 }
 

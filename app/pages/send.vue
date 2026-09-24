@@ -33,7 +33,7 @@ const sendNewMessage = async () => {
         <PixelBlast color="white" />
         <div v-gsap.draggable class="absolute z-2 bottom-52 -left-16 md:left-24">
             <img loading="eager" v-gsap.whileHover.to='{ rotate: 10, y: -12 }' src="~/assets/media/p5r/sling.webp"
-                alt="sling" width="165" height="165">
+                alt="sling" width="165" height="165" class="w-32 md:w-42">
         </div>
         <div class="absolute z-0 bottom-0 right-0">
             <img loading="eager" src="~/assets/media/p5r/onphone.webp" class="w-62 md:w-92" alt="onphone" width="256"

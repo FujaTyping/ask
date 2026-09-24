@@ -14,7 +14,7 @@ export default defineNuxtConfig({
       ],
     },
   },
-  modules: ['@nuxt/ui', 'shadcn-nuxt', 'v-gsap-nuxt'],
+  modules: ['@nuxt/ui', 'shadcn-nuxt', 'v-gsap-nuxt', '@nuxt/image'],
   css: ['~/assets/css/main.css'],
   ui: {
     colorMode: false
